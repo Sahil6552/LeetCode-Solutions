@@ -11,22 +11,22 @@ class Node {
 class Solution {
     public Node flatten(Node head) {
         if(head==null) return head;
-        Node curr = head;
-        while(curr!=null){
-            if(curr.child==null) curr=curr.next;
+        Node temp = head;
+        while(temp!=null){
+            if(temp.child==null) temp = temp.next;
             else{
-                Node fwd=curr.next;
-                Node c = flatten(curr.child);
-                curr.child=null;
-                curr.next=c;
-                c.prev=curr;
-                Node temp = c;
-                while(temp.next!=null){
-                    temp=temp.next;
+                Node curr = temp;
+                Node fwd = temp.next;
+                Node c = flatten(temp.child);
+                temp.child=null;
+                Node ok = c;
+                curr.next = ok;
+                ok.prev = curr;
+                while(ok.next!=null){
+                    ok = ok.next;
                 }
-                temp.next=fwd;
-                if(fwd!=null) fwd.prev=temp;
-                curr=fwd;
+                ok.next = fwd;
+                if(fwd!=null)  fwd.prev = ok; 
             }
         }
         return head;
