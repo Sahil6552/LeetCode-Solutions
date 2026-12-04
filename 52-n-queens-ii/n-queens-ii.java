@@ -1,5 +1,5 @@
 class Solution {
-     List<List<String>> ans = new ArrayList<>();
+    int ans=0;
     public int totalNQueens(int n) {
         char[][] arr = new char[n][n];
         for(int i = 0;i<n;i++){
@@ -7,16 +7,13 @@ class Solution {
                 arr[i][j] = '.';
             }
         }
+        
         solve(0,n,arr);
-        return ans.size();
+        return ans;
     }
     public void solve(int row,int n,char[][] arr){
         if(row==n){
-            List<String> list = new ArrayList<>();
-            for(int i = 0;i<n;i++){
-                list.add(new String(arr[i]));
-            }
-            ans.add(list);
+            ans++;
             return;
         }
         for(int j = 0;j<n;j++){
